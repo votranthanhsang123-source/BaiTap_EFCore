@@ -142,7 +142,6 @@
             dgvSinhVien.RowHeadersWidth = 51;
             dgvSinhVien.Size = new Size(836, 263);
             dgvSinhVien.TabIndex = 10;
-           
             // 
             // lblTrangThai
             // 

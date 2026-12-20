@@ -20,9 +20,13 @@ namespace BaiTap_EFCore
             {
                 using (var context = new AppDbContext())
                 {
-                    List<Student> danhSach = await context.Students.ToListAsync();
+                    List<Student> danhSach = await context.Students
+                        .Include(s => s.Class)
+                        .ToListAsync();
+
                     dgvSinhVien.DataSource = null;
                     dgvSinhVien.DataSource = danhSach;
+
                     lblTrangThai.Text = $"Đã tải {danhSach.Count} sinh viên.";
                     lblTrangThai.ForeColor = System.Drawing.Color.DarkGreen;
                 }
@@ -180,7 +184,9 @@ namespace BaiTap_EFCore
                 lblTrangThai.ForeColor = System.Drawing.Color.Red;
             }
         }
+          
     }
-}
+    }
+
 
 
